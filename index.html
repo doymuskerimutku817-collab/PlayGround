@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#84c9d4" />
+  <title>Little Isle — A voxel world</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <canvas id="world" aria-label="A tiny voxel island. Use WASD to explore and click blocks to mine."></canvas>
+    <div class="vignette"></div>
+
+    <header class="topbar">
+      <div class="brand-lockup">
+        <div class="brand-mark"><i></i><i></i><i></i><i></i></div>
+        <div><div class="brand-name">little isle<span>™</span></div><div class="brand-kicker">A WORLD OF YOUR OWN</div></div>
+      </div>
+      <div class="status-pill"><span class="status-dot"></span><span id="weatherText">CLEAR SKIES</span><span class="status-divider"></span><span>SEED <b>0817</b></span></div>
+      <button class="icon-button sound-toggle" id="soundBtn" aria-label="Toggle ambient sound" title="Sound on / off">♫</button>
+    </header>
+
+    <section class="island-label" aria-live="polite"><div class="label-rule"></div><div class="label-name">SUNSPOT ISLAND</div><div class="label-sub">SOUTHERN OCEAN · 1,248 BLOCKS</div></section>
+
+    <aside class="right-rail">
+      <div class="time-card glass-card">
+        <div class="card-eyebrow"><span>LOCAL TIME</span><span class="live-dot"></span></div>
+        <div class="clock-row"><span class="weather-icon" id="weatherIcon">☀</span><span id="clock">10:42</span><button id="pauseCycle" class="pause-button" aria-label="Pause day and night cycle">Ⅱ</button></div>
+        <div class="time-track"><div class="time-track-fill" id="timeFill"></div><span class="time-knob" id="timeKnob"></span></div>
+        <div class="time-labels"><span>DAWN</span><span>NOON</span><span>DUSK</span><span>NIGHT</span></div>
+      </div>
+      <div class="quest-card glass-card">
+        <div class="quest-heading"><span class="quest-icon">✦</span><span>ISLAND JOURNAL</span><span class="quest-new">NEW</span></div>
+        <div class="quest-title">A place to call home</div>
+        <div class="quest-copy">Take a little walk. Gather some wood and make this island yours.</div>
+        <div class="quest-progress"><div class="progress-track"><i id="questProgress"></i></div><span id="questCount">0 / 6</span></div>
+        <div class="quest-foot"><span class="tiny-check" id="questCheck">·</span><span>Collect 6 wood</span><span class="quest-arrow">↗</span></div>
+      </div>
+      <div class="island-stats"><span><i class="stat-icon">⌖</i><b id="coords">12, 12</b></span><span><i class="stat-icon">◈</i><b>LVL 01</b></span></div>
+    </aside>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <div class="bottom-ui">
+      <div class="control-hint"><span class="keycap">W</span><span class="keycap">A</span><span class="keycap">S</span><span class="keycap">D</span><span class="hint-copy">to wander</span><span class="hint-sep"></span><span class="mouse-icon">⌖</span><span class="hint-copy">to mine</span></div>
+      <div class="hotbar-wrap"><div class="hotbar" id="hotbar"></div><div class="hotbar-caption"><span>POCKET INVENTORY</span><span>SCROLL TO SELECT</span></div></div>
+      <div class="action-hints"><span><kbd>RMB</kbd> PLACE</span><span><kbd>SPACE</kbd> HOP</span><button id="helpBtn" class="help-button" aria-label="Show controls">?</button></div>
+    </div>
+    <div class="touch-controls" aria-label="Touch controls">
+      <div class="dpad"><button data-move="up">▲</button><div><button data-move="left">◀</button><button data-move="down">▼</button><button data-move="right">▶</button></div></div>
+      <div class="touch-actions"><button id="touchMine">⛏<span>MINE</span></button><button id="touchPlace">＋<span>PLACE</span></button><button id="touchHop">↟<span>HOP</span></button></div>
+    </div>
+    <div class="bottom-fade"></div>
+  </main>
+  <div class="help-modal" id="helpModal" aria-hidden="true"><div class="help-panel"><button class="modal-close" id="closeHelp" aria-label="Close">×</button><div class="modal-eyebrow">A FEW LITTLE THINGS</div><h1>Make yourself at home.</h1><p>This island is yours to explore. Wander between the trees, gather what you need, and watch the light change as the day drifts by.</p><div class="help-grid"><div><b>W A S D</b><span>Wander around</span></div><div><b>CLICK</b><span>Mine a block or tree</span></div><div><b>RIGHT CLICK</b><span>Place a block</span></div><div><b>1—5</b><span>Choose a block</span></div><div><b>SPACE</b><span>Do a little hop</span></div><div><b>DRAG TIME</b><span>Set the sky's mood</span></div></div><button class="got-it" id="gotIt">GOT IT, LET'S GO <span>→</span></button></div></div>
+  <script src="game.js"></script>
+</body>
+</html>
